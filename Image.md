@@ -16,7 +16,7 @@ Pour créer une image, le plus simple est de disposer d'une machine avec Podman 
 
 ## Dockerfile
 
-La création d'une image se fait à partir d'un Dockerfile. Il faut prendre en compte, le fait que lors du lancement du conteneur, Openshift créera un utilisateur unique pour lancer le programme.
+La création d'une image se fait à partir d'un Dockerfile. Il faut prendre en compte, le fait que lors du lancement du conteneur, Openshift créera un utilisateur unique pour lancer le programme. C'est une mesure de sécurité.
 
 ```Dockerfile
 FROM alpine:3.12
@@ -83,6 +83,55 @@ Lors du lancement du conteneur, c'est le script qui est exécuté. On commence p
 > **NB**: mysqld est lancé par un `exec`. Le système de conteneurisation surveille le PID du processus qu'il a lancé, en cas d'arrèt, c'est à ce PID que le message TERM ou KILL est envoyé. Pour que le message TERM parvienne à mysqld il faut le lancer avec un exec. Ceci permet un arrêt propre via l'orchestrateur `oc delete pod ... `
 > --console  Le système de gestion de conteneur récupère la console et traite le résultat en tant que journal. Cette option permet d'afficher les logs sur la console
 
-S'il n'ya pas de base sur le volume, le script passe en pause et demande une intervention de l'administrateur
+S'il n'ya pas de base sur le volume, le script passe en pause et demande une intervention de l'administrateur (installdb)
 
+```bash
+#!/bin/sh
 
+clear
+echo "Creation de la base"
+echo -n "Mot de passe root : "
+read ROOTPASS
+echo -n "Nom de la base : "
+read DB
+echo -n "Utilisateur de la base : "
+read USER
+echo -n "Mot de passe : "
+read PASS
+
+# Créer les tables 
+mysql_install_db --datadir=/var/lib/mysql/mysql
+echo "Install User Database"
+echo -n "  Launch mariadb server ...  "
+
+mkdir -p /var/lib/mysql/run/mysqld
+exec mysqld_safe --datadir=/var/lib/mysql/mysql --skip-grant-tables & 2> /dev/null
+sleep 2
+echo "OK"
+
+echo -n "  Assigning $HOSTNAME ($ROOTPASS) as mysql_root_password  "
+echo "FLUSH PRIVILEGES;"| mysql 
+echo "ALTER USER 'root'@'localhost' IDENTIFIED BY '$ROOTPASS';"| mysql 
+echo "OK"
+
+echo -n "  Creating Database $DB     "
+echo "CREATE DATABASE $DB;" | mysql -u root --password="$ROOTPASS"
+echo "OK"  
+echo -n "  Granting full rights on $USER with password ($PASS) on $DB  "
+echo "GRANT ALL PRIVILEGES ON $DB.* TO '$USER'@'%' IDENTIFIED BY '$PASS';" | mysql -u root --password="$ROOTPASS"
+echo "OK"
+echo -n "  Dropping test database    "
+echo "DROP DATABASE test;" | mysql -u root --password="$ROOTPASS"
+echo "OK"
+
+echo -n "  Cleaning                  "
+unset $ROOTPASS
+unset $PASS
+unset $USER
+unset $DB
+kill -TERM $(pidof mysqld)
+echo "OK"
+
+echo "La base est prête"
+exec mysqld_safe --datadir=/var/lib/mysql/mysql --console
+```
