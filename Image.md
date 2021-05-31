@@ -76,7 +76,8 @@ fi
 
 echo "Starting Mariadb server..."
 exec mysqld --user=mysql --datadir=/var/lib/mysql/mysql --console
-``̀
+``̀`
+
 Lors du lancement du conteneur, c'est le script qui est exécuté. On commence par tester l'existence du répertoire `/var/lib/mysql/mysql/mysql`. Si ce répertoire existe, on peut lancer mysqld
 
 > **NB**: * mysqld est lancé par un `exec`. Le système de conteneurisation surveille le PID du processus qu'il a lancé, en cas d'arrèt, c'est à ce PID que le message TERM ou KILL est envoyé. Pour que le message TERM parvienne à mysqld il faut le lancer avec un exec. Ceci permet un arrêt propre via l'orchestrateur `oc delete pod ... `
