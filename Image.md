@@ -205,10 +205,15 @@ RUN sed -i 's/Listen 80/Listen 8080/g' /etc/apache2/httpd.conf \
     && sed -i 's|logs/error.log|/dev/stderr|g' /etc/apache2/httpd.conf \
     && sed -i 's|logs/access.log|/dev/stdout|g' /etc/apache2/httpd.conf \
     && mkdir -p /run/apache2 \
-    && chmod 777 /run/apache2  
+    && chmod 777 /run/apache2 \
+    && wget https://github.com/glpi-project/glpi/releases/download/9.5.5/glpi-9.5.5.tgz \
+    && tar zxf glpi-9.5.5.tgz \
+    && rm glpi-9.5.5.tgz \
+    && chmod 777 /var/www/html/files \
+    && chmod 777 /var/www/html/config
 
 EXPOSE 8080
-VOLUME /var/www/html
+VOLUME /var/www/html/files /var/www/html/config
 CMD ["/usr/sbin/httpd","-D","FOREGROUND"]     
 ```
 
