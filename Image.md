@@ -22,7 +22,7 @@ La création d'une image se fait à partir d'un Dockerfile. Il faut prendre en c
 > **NB** : Vous pouvez vous inspirer des Dockerfiles présents ici : [Github/EasyLinux/Openshift](https://github.com/EasyLinux/Openshift)
 
 ```Dockerfile
-FROM alpine:3.12
+FROM alpine:3.13
 LABEL author="Serge NOEL <serge.noel@easylinux.fr>" 
 
 RUN apk add mariadb mariadb-client \
@@ -191,7 +191,7 @@ podman image push localrepos.infra.asten:5000/asten/mariadb:10.3.12-01
 > **NB**: Nous partons d'une image vierge, il nous faudra installer tous les pré-requis
 
 ```Dockerfile
-FROM alpine:3.12
+FROM alpine:3.13
 LABEL author="Serge NOEL <serge.noel@easylinux.fr>"
 
 # Installation des pré-requis
