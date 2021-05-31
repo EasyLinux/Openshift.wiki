@@ -33,3 +33,53 @@ VOLUME /var/lib/mysql
 USER mysql
 CMD ["/usr/local/bin/launch"]
 ```
+
+Les fichiers dans Files sont les suivants:
+
+```bash
+├── Files
+│   ├── run
+│   │   └── mysqld -> ../var/lib/mysql/run/mysqld
+│   └── usr
+│       └── local
+│           └── bin
+│               ├── installdb
+│               └── launch
+``` 
+
+> **NB**: Notez le lien run/mysqld qui pointe sur /var/lib/mysql/run/mysqld. La raison de son existence vient du fait que lors de l'exécution, mysqld sera lancé avec un compte sans pouvoir. Il ne pourrait donc pas créer son fichier .pid
+
+Contenu des scripts:
+
+**launch**
+```bash
+#!/bin/sh
+
+if [ ! -d "/var/lib/mysql/mysql/mysql" ]; then
+  # Si le répertoire n'existe pas, alors on est sur le premier lancement
+  if [ "$MYSQL_ROOT_PASS" = "" ]; then
+   echo "No database present please :"
+   echo "   1- go inside container"
+   echo "   2- type 'installdb' and follow instructions"
+   echo "   3- restart container"
+   echo ""
+   echo 
+   echo "Aucune base de donnée !"
+   echo "   1- entrer dans le conteneur"
+   echo "   2- lancer 'installdb' et suivre les instructions"
+   echo "   3- relancer le conteneur"
+   sleep 3600
+   exit 1
+  fi
+
+fi
+
+echo "Starting Mariadb server..."
+exec mysqld --user=mysql --datadir=/var/lib/mysql/mysql --console
+``̀
+Lors du lancement du conteneur, c'est le script qui est exécuté. On commence par tester l'existence du répertoire `/var/lib/mysql/mysql/mysql`. Si ce répertoire existe, on peut lancer mysqld
+
+> **NB**: * mysqld est lancé par un `exec`. Le système de conteneurisation surveille le PID du processus qu'il a lancé, en cas d'arrèt, c'est à ce PID que le message TERM ou KILL est envoyé. Pour que le message TERM parvienne à mysqld il faut le lancer avec un exec. Ceci permet un arrêt propre via l'orchestrateur `oc delete pod ... `
+> * --console  Le système de gestion de conteneur récupère la console et traite le résultat en tant que journal. Cette option permet d'afficher les logs sur la console
+
+
