@@ -18,6 +18,8 @@ Pour créer une image, le plus simple est de disposer d'une machine avec Podman 
 
 La création d'une image se fait à partir d'un Dockerfile. Il faut prendre en compte, le fait que lors du lancement du conteneur, Openshift créera un utilisateur unique pour lancer le programme. C'est une mesure de sécurité.
 
+> **NB** : Vous pouvez vous inspirer des Dockerfiles présents ici : [Githug/EasyLinux/Openshift](https://github.com/EasyLinux/Openshift)
+
 ```Dockerfile
 FROM alpine:3.12
 LABEL author="Serge NOEL <serge.noel@easylinux.fr>" 
@@ -135,3 +137,12 @@ echo "OK"
 echo "La base est prête"
 exec mysqld_safe --datadir=/var/lib/mysql/mysql --console
 ```
+
+Créer l'image
+
+La création de l'image est faite par la commande : 
+```bash
+<docker|podman> image build -t <image> . 
+```
+Avec image sous la forme <serveur>:<port>/<vendor>/<image>:<tag>
+
