@@ -76,7 +76,7 @@ fi
 
 echo "Starting Mariadb server..."
 exec mysqld --user=mysql --datadir=/var/lib/mysql/mysql --console
-``̀`
+```
 
 Lors du lancement du conteneur, c'est le script qui est exécuté. On commence par tester l'existence du répertoire `/var/lib/mysql/mysql/mysql`. Si ce répertoire existe, on peut lancer mysqld
 
