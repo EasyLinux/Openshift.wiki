@@ -11,9 +11,10 @@ La création d'une image pour Openshift impose la prise en compte de plusieurs p
 
 ## Préparation
 
-Pour créer une image, le plus simple est de disposer d'une machine avec Podman / Docker.
+Pour créer une image, le plus simple est de disposer d'une machine avec Podman / Docker. Voir ce dossier
 > **NB**: `podman` est le produit qui remplace `docker` chez Redhat. Podman apporte un gain en matière de sécurité
 
+# Base de données
 ## Dockerfile
 
 La création d'une image se fait à partir d'un Dockerfile. Il faut prendre en compte, le fait que lors du lancement du conteneur, Openshift créera un utilisateur unique pour lancer le programme. C'est une mesure de sécurité.
@@ -174,4 +175,42 @@ La création de l'image est faite par la commande :
 <docker|podman> image build -t <image> . 
 ```
 Avec image sous la forme `<serveur>:<port>/<vendor>/<image>:<tag>`
+
+Notre cible étant sur plate-forme PPC64le, nous allons nous connecter sur le serveur d'intégration PowerPC
+```bash
+ssh user@integration-ppc64.infra.asten
+su -
+cd /Data/Builds/Glpi
+cd MariaDB
+podman image build -t localrepos.infra.asten:5000/asten/mariadb:10.3.12-01 .
+podman image push localrepos.infra.asten:5000/asten/mariadb:10.3.12-01
+```
+# GLPI
+## Dockerfile
+
+> **NB**: Nous partons d'une image vierge, il nous faudra installer tous les pré-requis
+
+```Dockerfile
+FROM alpine:3.12
+LABEL author="Serge NOEL <serge.noel@easylinux.fr>"
+
+# Installation des pré-requis
+RUN apk add php7-apache2 php7-intl php7-openssl php7-pdo_mysql php7-mbstring php7-ldap php7-session php7-gd php7-xmlwriter php7-mysqli
+
+# Ecoute sur le port 8080 (80 est un port réservé)
+# Documents dans /var/www/html
+# Renvoi des erreurs sur la console
+RUN sed -i 's/Listen 80/Listen 8080/g' /etc/apache2/httpd.conf \
+    && sed -i 's|/var/www/localhost/htdocs|/var/www/html|g' /etc/apache2/httpd.conf \
+    && sed -i 's|logs/error.log|/dev/stderr|g' /etc/apache2/httpd.conf \
+    && sed -i 's|logs/access.log|/dev/stdout|g' /etc/apache2/httpd.conf \
+    && mkdir -p /run/apache2 \
+    && chmod 777 /run/apache2  
+
+EXPOSE 8080
+VOLUME /var/www/html
+CMD ["/usr/sbin/httpd","-D","FOREGROUND"]     
+```
+
+
 
