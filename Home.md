@@ -4,9 +4,9 @@ Cette documentation décrit la mise en oeuvre d'Openshift et les différents asp
 
 Nous parlerons des spécificités liées au fait d'utiliser OpenShift avec PowerPC.
 
-* Présentation de la solution
+* [Présentation de la solution](https://github.com/EasyLinux/Openshift/wiki/About)
 * Mise en oeuvre avec CP4MCM
-* Création d'une image 
+* [Création d'une image](https://github.com/Easylinux/Openshift/wiki/About) 
 * Création de manifests
 * Intégration et validation sur la plate-forme de pré-prod
 * Proposition pour la mise en production
