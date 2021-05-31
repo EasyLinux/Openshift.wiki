@@ -70,12 +70,14 @@ exec mysqld --user=mysql --datadir=/var/lib/mysql/mysql --console
 Lors du lancement du conteneur, c'est le script qui est exécuté. On commence par tester l'existence du répertoire `/var/lib/mysql/mysql/mysql`. Si ce répertoire existe, on peut lancer mysqld
 
 > **NB**: mysqld est lancé par un `exec`. Le système de conteneurisation surveille le PID du processus qu'il a lancé, en cas d'arrèt, c'est à ce PID que le message TERM ou KILL est envoyé. Pour que le message TERM parvienne à mysqld il faut le lancer avec un exec. Ceci permet un arrêt propre via l'orchestrateur `oc delete pod ... `
+
 > --console  Le système de gestion de conteneur récupère la console et traite le résultat en tant que journal. Cette option permet d'afficher les logs sur la console
 
 S'il n'ya pas de base sur le volume, le lance l'installation de la base.
 
 > **NB**: Les variables d'environnement ne servent que lors du premier lancement !
 
+**installdb**
 ```bash
 #!/bin/sh
 
@@ -165,7 +167,7 @@ echo -n "La base est prête\n"
 
 ```
 
-Créer l'image
+## Créer l'image
 
 La création de l'image est faite par la commande : 
 ```bash
