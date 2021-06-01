@@ -6,7 +6,7 @@ Nous parlerons des spécificités liées au fait d'utiliser OpenShift avec Power
 
 * [Présentation de la solution](https://github.com/EasyLinux/Openshift/wiki/About)
 * [Création des images](https://github.com/Easylinux/Openshift/wiki/Image) 
-* Création de manifests
+* [Création de manifests](https://github.com/Easylinux/Openshift/wiki/Manifests)
 * Mise en oeuvre avec CP4MCM
 * Intégration et validation sur la plate-forme de pré-prod
 * Proposition pour la mise en production
