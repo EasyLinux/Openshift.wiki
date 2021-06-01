@@ -1,18 +1,20 @@
 # Manifests
 
-Introduction
+## Introduction
 
 A partir d'images fonctionnelles, nous allons créer les fichiers nécessaire à la mise en production de l'application.
 
 ![Manifests](https://github.com/EasyLinux/Openshift/blob/master/Images/Manifests.png)
 
-Analysons l'application.
+## Analysons l'application.
 
 Première chose à faire, isoler l'application dans une 'bulle'
 
 ![Project](https://github.com/EasyLinux/Openshift/blob/master/Images/Create-Project.png)
 
 Nous avons besoin d'une base de données, nous utiliserons MariaDB. Afin d'assurer la persistence des données, il nous faut un volume. Nous créerons un PVC.
+
+## Base de données
 
 Dans le projet créé, on ajoute un déploiement
 
@@ -54,3 +56,18 @@ spec:
             - name: USER
               value: Glpi
 ```
+
+### Création du secret 
+
+```yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: glpi-secret
+  namespace: glpi
+type: Opaque
+stringData:
+  ROOT_PASSWORD: U2VjcjN0
+  DB_PASS: U2VjcjN0
+```
+
