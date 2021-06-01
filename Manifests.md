@@ -87,3 +87,22 @@ Ceci ajoute les lignes suivantes dans la définition du deployment
           persistentVolumeClaim:
             claimName: glpi-db
  ```
+
+Pour accéder à la BDD, nous allons créer un service
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: glpi-db
+  namespace: glpi
+spec:
+  selector:
+    app: glpi-db
+  type: ClusterIP
+  ports:
+    - name: mysql
+      protocol: TCP
+      port: 3306
+      targetPort: 3306
+```
