@@ -70,4 +70,7 @@ stringData:
   ROOT_PASSWORD: U2VjcjN0
   DB_PASS: U2VjcjN0
 ```
+Stockage
+
+![Stockage DBB](https://github.com/EasyLinux/Openshift/blob/master/Images/DB-Storage.png)
 
