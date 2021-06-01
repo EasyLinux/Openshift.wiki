@@ -53,7 +53,7 @@ spec:
                   key: DB_PASS
             - name: DATABASE
               value: Glpi
-            - name: USER
+            - name: DB_USER
               value: Glpi
 ```
 
