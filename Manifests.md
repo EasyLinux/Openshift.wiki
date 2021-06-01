@@ -74,3 +74,16 @@ Stockage
 
 ![Stockage DBB](https://github.com/EasyLinux/Openshift/blob/master/Images/DB-Storage.png)
 
+Ceci ajoute les lignes suivantes dans la définition du deployment
+
+```yaml
+...
+          volumeMounts:
+            - name: glpi-db
+              mountPath: /var/lib/glpi
+
+      volumes:
+        - name: glpi-db
+          persistentVolumeClaim:
+            claimName: glpi-db
+ ```
