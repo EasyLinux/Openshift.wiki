@@ -178,3 +178,9 @@ spec:
             - name: glpi-app
               mountPath: /Data
 ```
+
+# Mise en production
+
+## Sauvegarde
+
+## Logging
