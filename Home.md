@@ -1,6 +1,6 @@
-# Openshift
+# Openshift - Application
 
-Cette documentation décrit la mise en oeuvre d'Openshift et les différents aspects à prendre en compte pour déployer une application
+Cette documentation décrit la mise en oeuvre d'une application sur Openshift.
 
 Nous parlerons des spécificités liées au fait d'utiliser OpenShift avec PowerPC. Nous utiliserons l'installation de GLPI comme exemple d'intégration.
 
