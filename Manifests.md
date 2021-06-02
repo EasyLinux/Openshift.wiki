@@ -220,6 +220,7 @@ spec:
     insecureEdgeTerminationPolicy: Redirect
   wildcardPolicy: None
 ```
+L'application est maintenant fonctionnelle est est accessible via https://glpi-glpi.apps.sand-4b7b.asten.maq
 
 # Mise en production
 
