@@ -12,23 +12,26 @@ Première chose à faire, isoler l'application dans une 'bulle'
 
 ![Project](https://github.com/EasyLinux/Openshift/blob/master/Images/Create-Project.png)
 
-Nous avons besoin d'une base de données, nous utiliserons MariaDB. Afin d'assurer la persistence des données, il nous faut un volume. Nous créerons un PVC.
-
 ## Base de données
 
-Dans le projet créé, on ajoute un déploiement
+Nous avons besoin d'une base de données, nous utiliserons MariaDB. Afin d'assurer la persistence des données, il nous faut un volume. Nous créerons un PVC.
+
+> **NB**: MariaDB est un moteur de base de donnée, le programme suppose un accès exclusif aux fichiers. Il n'est pas possible d'utiliser plusieurs moteurs en parrallèle sur les mêmes fichier. S'il est nécessaire d'avoir de la haute disponibilité, il faut se diriger vers Galera.
+La réponse à notre problématique est le **statefullset**. Cet objet crée un volume par réplicat. 
+
+Dans le projet créé, on ajoute un statefullset
 
 ```yaml
+kind: StatefulSet
 apiVersion: apps/v1
-kind: Deployment
 metadata:
   name: glpi-db
   namespace: glpi
 spec:
+  replicas: 1
   selector:
     matchLabels:
       app: glpi-db
-  replicas: 1
   template:
     metadata:
       labels:
@@ -36,10 +39,8 @@ spec:
     spec:
       containers:
         - name: glpi-db
-          image: localrepos.infra.asten:5000/asten/mariadb:10.5.9-07
-          ports:
-            - name: mysql 
-              containerPort: 3306
+          image: 'localrepos.infra.asten:5000/asten/mariadb:10.5.9-07'
+          resources: {}
           env:
             - name: ROOT_PASSWORD
               valueFrom:
@@ -55,6 +56,27 @@ spec:
               value: Glpi
             - name: DB_USER
               value: Glpi
+          ports:
+            - name: mysql
+              containerPort: 3306
+              protocol: TCP
+          volumeMounts:
+            - name: db-pvc
+              mountPath: /var/lib/mysql
+
+  volumeClaimTemplates:
+    - kind: PersistentVolumeClaim
+      apiVersion: v1
+      metadata:
+        name: db-pvc
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 1Gi
+        storageClassName: managed-nfs-storage
+        volumeMode: Filesystem
 ```
 
 ### Création du secret 
