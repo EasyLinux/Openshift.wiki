@@ -98,25 +98,8 @@ Data:
   ROOT_PASSWORD: U2VjcjN0
   DB_PASS: U2VjcjN0
 ```
-Stockage
 
-![Stockage DBB](https://github.com/EasyLinux/Openshift/blob/master/Images/DB-Storage.png)
-
-Ceci ajoute les lignes suivantes dans la définition du deployment
-
-```yaml
-...
-          volumeMounts:
-            - name: glpi-db
-              mountPath: /var/lib/glpi
-
-      volumes:
-        - name: glpi-db
-          persistentVolumeClaim:
-            claimName: glpi-db
- ```
-
-Pour accéder à la BDD, nous allons créer un service
+Pour accéder à la BDD, nous allons créer un service. Aucun accès extérieur à la base, on crée un **ClusterIP**
 
 ```yaml
 apiVersion: v1
@@ -134,3 +117,4 @@ spec:
       port: 3306
       targetPort: 3306
 ```
+
