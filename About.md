@@ -1,10 +1,6 @@
 # Présentation
 
-La mise en oeuvre de la solution CP4MCM autorise la création automatisée d'Openshift. 
-
-![Terraform](https://github.com/EasyLinux/Openshift/blob/master/Images/Terraform.png)
-
-CP4MCM lance les scripts Terraform qui installent Openshift sur la cible.
+La mise en oeuvre de la solution CP4MCM autorise le déploiement automatisé d'une application sur Openshift. 
 
 Le site sur lequel la solution a été déployée utilise PowerPC. Ces documents sont adapés sur les plate-formes Amd64 et PPC64le
 
