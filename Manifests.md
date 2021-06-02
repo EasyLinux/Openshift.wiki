@@ -178,6 +178,48 @@ spec:
             - name: glpi-app
               mountPath: /Data
 ```
+### service
+
+Nous avons besoin d'un point d'entrée pour l'application. 
+
+```yaml
+kind: Service
+apiVersion: v1
+metadata:
+  name: glpi-app
+  namespace: glpi
+spec:
+  ports:
+    - name: http
+      protocol: TCP
+      port: 8080
+      targetPort: 8080
+  selector:
+    app: glpi-app
+  type: ClusterIP
+```
+### route
+
+Créons maintenant une url d'accès
+
+```yaml
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: glpi
+  namespace: glpi
+spec:
+  host: glpi-glpi.apps.sand-4b7b.asten.maq
+  to:
+    kind: Service
+    name: glpi-app
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
+  wildcardPolicy: None
+```
 
 # Mise en production
 
