@@ -232,7 +232,28 @@ Nous utiliserons dans ce cas un volume (NFS) comme cible des sauvegardes.
 ### persistentVolumeClaim
 
 ```yaml
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: gpli-backup
+  namespace: glpi
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 64Gi
+  storageClassName: managed-nfs-storage
 ```
+
+Pour lancer le script de sauvegarde des bases, nous avons besoin de décrire certaines variables. Créons un configMap
+
+### configMap
+
+```yaml
+
+```
+
 
 
 ## Logging
