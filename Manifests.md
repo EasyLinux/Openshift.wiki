@@ -8,6 +8,8 @@
 
 A partir d'images fonctionnelles, nous allons créer les fichiers nécessaire à la mise en production de l'application.
 
+> TODO: Mettre le configmap et secret en premier
+
 ![Manifests](https://github.com/EasyLinux/Openshift/blob/master/Images/Manifests.png)
 
 ## Analysons l'application.
