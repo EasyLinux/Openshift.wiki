@@ -118,3 +118,59 @@ spec:
       targetPort: 3306
 ```
 
+## Application
+
+L'image GLPI nécessite un volume pour stocker la configuration, les fichiers gérés, et les logs.
+
+### persitentVolumeClaim
+
+```yaml
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: glpi-app
+  namespace: glpi
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 32Gi
+  storageClassName: managed-nfs-storage
+```
+### deployment
+
+Nous utilisons un deployment car nous conservons la possibilité de lancer plusieurs instances.
+
+```yaml
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: glpi-app
+  namespace: glpi
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: glpi-app
+  template:
+    metadata:
+      labels:
+        app: glpi-app
+    spec:
+      volumes:
+        - name: glpi-app
+          persistentVolumeClaim:
+            claimName: glpi-app
+      containers:
+        - name: glpi-app
+          image: 'localrepos.infra.asten:5000/asten/glpi:9.5.5-03'
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          resources: {}
+          volumeMounts:
+            - name: glpi-app
+              mountPath: /Data
+```
