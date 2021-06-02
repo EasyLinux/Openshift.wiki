@@ -14,12 +14,12 @@ Première chose à faire, isoler l'application dans une 'bulle'
 
 ## Base de données
 
-Nous avons besoin d'une base de données, nous utiliserons MariaDB. Afin d'assurer la persistence des données, il nous faut un volume. Nous créerons un PVC.
+Nous avons besoin d'une base de données, nous utiliserons MariaDB. Afin d'assurer la persistence des données, il nous faut un volume. 
 
-> **NB**: MariaDB est un moteur de base de donnée, le programme suppose un accès exclusif aux fichiers. Il n'est pas possible d'utiliser plusieurs moteurs en parrallèle sur les mêmes fichier. S'il est nécessaire d'avoir de la haute disponibilité, il faut se diriger vers Galera.
+> **NB**: MariaDB est un moteur de base de données, le programme suppose un accès exclusif aux fichiers. Il n'est pas possible d'utiliser plusieurs moteurs en parallèle sur les mêmes fichiers. S'il est nécessaire d'avoir de la haute disponibilité, il faut se diriger vers **Galera** (objet d'un autre dossier).
 La réponse à notre problématique est le **statefullset**. Cet objet crée un volume par réplicat. 
 
-Dans le projet créé, on ajoute un statefullset
+Dans le projet créé, on ajoute un **statefullset**
 
 ```yaml
 kind: StatefulSet
@@ -79,7 +79,13 @@ spec:
         volumeMode: Filesystem
 ```
 
+Dans la définition ci-dessus, nous utilisons un mot de passe contenu dans un **secret**
+
 ### Création du secret 
+
+Pour obtenir la valeur à saisir : `echo -n "Password" | base64`
+
+> **NB**: l'encodage base64 n'assure **aucune** protection. La raison pour laquelle on utilise un encodage 64 est de permettre l'utilisation de caractères spéciaux
 
 ```yaml
 apiVersion: v1
@@ -88,7 +94,7 @@ metadata:
   name: glpi-secret
   namespace: glpi
 type: Opaque
-stringData:
+Data:
   ROOT_PASSWORD: U2VjcjN0
   DB_PASS: U2VjcjN0
 ```
