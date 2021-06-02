@@ -226,4 +226,6 @@ L'application est maintenant fonctionnelle est est accessible via https://glpi-g
 
 ## Sauvegarde
 
+Pour effectuer la sauvegarde, nous utiliserons 2 pod, le premier se charge de sauvegarder la base de donnée, le second se chargeant des fichiers applicatifs.
+
 ## Logging
